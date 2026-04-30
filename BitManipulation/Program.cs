@@ -1,9 +1,23 @@
-﻿namespace BitManipulation;
+﻿using System.Diagnostics.CodeAnalysis;
+using BitManipulation.UI;
 
-class Program
+namespace BitManipulation;
+
+[ExcludeFromCodeCoverage]
+internal static class Program
 {
-    static void Main(string[] args)
+    private static int Main(string[] args)
     {
-        Console.WriteLine("Hello, World!");
+        try
+        {
+            MenuRunner.Run();
+            return 0;
+        }
+        catch (Exception ex)
+        {
+            Console.Error.WriteLine($"未預期的錯誤：{ex.Message}");
+            return 1;
+        }
     }
 }
+
